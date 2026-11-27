@@ -7,7 +7,7 @@ from pydantic import BaseModel
 #from naive_limiter import NaiveRateLimiter as ActiveLimiter
 from multi_strategy_limiter import MultiStrategyRateLimiter as ActiveLimiter
 
-is_dsa_mode = False
+is_dsa_mode = True
 
 app = FastAPI()
 limiter = ActiveLimiter(capacity=5, window_seconds=10)

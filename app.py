@@ -6,6 +6,8 @@ import requests
 import streamlit as st
 
 API_BASE = os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+if "://" not in API_BASE:
+    API_BASE = f"https://{API_BASE}"
 API_URL = f"{API_BASE}/api/request"
 STATUS_URL = f"{API_BASE}/api/status"
 CONFIG_URL = f"{API_BASE}/api/config"
